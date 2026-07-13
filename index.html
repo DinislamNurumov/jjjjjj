@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Nfc Explorer</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+</head>
+<body>
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Nfc Explorer" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Nfc Explorer&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(--background) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: light-dark(rgb(255 255 255), rgb(24 24 24));
+  --foreground: light-dark(rgb(26 28 31), rgb(255 255 255));
+  --card: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --card-foreground: var(--foreground);
+  --popover: light-dark(rgb(255 255 255), rgb(45 45 45));
+  --popover-foreground: var(--foreground);
+  --primary: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --primary-foreground: light-dark(rgb(255 255 255), rgb(13 13 13));
+  --secondary: light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: light-dark(
+    rgb(26 28 31 / 49.4%),
+    rgb(255 255 255 / 49.8%)
+  );
+  --accent: light-dark(rgb(229 242 255), rgb(13 39 63));
+  --accent-foreground: var(--primary);
+  --destructive: light-dark(rgb(226 85 7), rgb(255 133 73));
+  --border: light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%));
+  --input: light-dark(
+    rgb(26 28 31 / 11.8%),
+    color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+  );
+  --ring: light-dark(rgb(51 156 255), rgb(131 195 255 / 76%));
+  --font-size-base: 14px;
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, &quot;Segoe UI&quot;, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --radius: 12.5px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+  --color-background-primary: var(--background);
+  --color-text-primary: var(--foreground);
+  --color-border-secondary: var(--border);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  margin: 0;
+  padding: 5px;
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--viz-font-weight-medium);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: superellipse(1.5);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget &gt; :not(.card) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: superellipse(1.5);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+    [aria-pressed=&quot;true&quot;],
+    [aria-selected=&quot;true&quot;],
+    .is-selected
+  ) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main id=&quot;nfc-explorer&quot; class=&quot;nfc-app&quot;&gt;
+  &lt;section class=&quot;hero&quot;&gt;
+    &lt;p class=&quot;eyebrow&quot;&gt;INTERACTIVE EXPLORER&lt;/p&gt;
+    &lt;h1&gt;Inside an NFC device&lt;/h1&gt;
+    &lt;p class=&quot;intro&quot;&gt;Tap a visible layer to reveal what it does. NFC hardware is shown as an exploded stack, so every part is easy to inspect.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;explorer&quot; aria-labelledby=&quot;explorer-title&quot;&gt;
+    &lt;div class=&quot;section-heading&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;01 — EXPLORE&lt;/p&gt;&lt;h2 id=&quot;explorer-title&quot;&gt;The NFC stack&lt;/h2&gt;&lt;p class=&quot;text-muted&quot;&gt;Choose any visual component.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;explorer-grid&quot;&gt;
+      &lt;div class=&quot;device-stage&quot; role=&quot;group&quot; aria-label=&quot;Exploded NFC phone components. Select a component to learn about it.&quot;&gt;
+        &lt;div class=&quot;field-lines&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;button class=&quot;layer backplate&quot; data-part=&quot;backplate&quot; aria-label=&quot;Terminal body&quot;&gt;&lt;span class=&quot;terminal-foot left&quot;&gt;&lt;/span&gt;&lt;span class=&quot;terminal-foot right&quot;&gt;&lt;/span&gt;&lt;span class=&quot;rear-plate&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+        &lt;button class=&quot;layer antenna&quot; data-part=&quot;antenna&quot; aria-label=&quot;NFC antenna&quot;&gt;&lt;span class=&quot;coil c1&quot;&gt;&lt;/span&gt;&lt;span class=&quot;coil c2&quot;&gt;&lt;/span&gt;&lt;span class=&quot;coil c3&quot;&gt;&lt;/span&gt;&lt;span class=&quot;contactless-mark&quot;&gt;⌁&lt;/span&gt;&lt;/button&gt;
+        &lt;button class=&quot;layer chip&quot; data-part=&quot;chip&quot; aria-label=&quot;NFC controller&quot;&gt;&lt;span class=&quot;trace t1&quot;&gt;&lt;/span&gt;&lt;span class=&quot;trace t2&quot;&gt;&lt;/span&gt;&lt;span class=&quot;trace t3&quot;&gt;&lt;/span&gt;&lt;span class=&quot;microchip&quot;&gt;&lt;/span&gt;&lt;span class=&quot;board-dot d1&quot;&gt;&lt;/span&gt;&lt;span class=&quot;board-dot d2&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+        &lt;button class=&quot;layer secure&quot; data-part=&quot;secure&quot; aria-label=&quot;Secure Element&quot;&gt;&lt;span class=&quot;secure-slot&quot;&gt;&lt;/span&gt;&lt;span class=&quot;shield-shape&quot;&gt;◆&lt;/span&gt;&lt;/button&gt;
+        &lt;button class=&quot;layer battery&quot; data-part=&quot;battery&quot; aria-label=&quot;Battery&quot;&gt;&lt;span class=&quot;battery-mark&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;battery-lines&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+        &lt;button class=&quot;layer screen&quot; data-part=&quot;screen&quot; aria-label=&quot;Terminal display&quot;&gt;&lt;span class=&quot;screen-top&quot;&gt;&lt;/span&gt;&lt;span class=&quot;terminal-display&quot;&gt;&lt;b&gt;✓&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;screen-glow&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;aside class=&quot;detail card&quot; aria-live=&quot;polite&quot;&gt;
+        &lt;span class=&quot;detail-number&quot; id=&quot;detail-number&quot;&gt;READY&lt;/span&gt;
+        &lt;div class=&quot;detail-icon&quot; id=&quot;detail-icon&quot; aria-hidden=&quot;true&quot;&gt;⌁&lt;/div&gt;
+        &lt;h3 id=&quot;detail-title&quot;&gt;Pick a layer&lt;/h3&gt;
+        &lt;p id=&quot;detail-text&quot;&gt;Each silent layer in the exploded phone is clickable. Start with the copper antenna ring.&lt;/p&gt;
+        &lt;p class=&quot;detail-note&quot; id=&quot;detail-note&quot;&gt;Tap any component in the visual&lt;/p&gt;
+      &lt;/aside&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;quiz&quot; aria-labelledby=&quot;quiz-title&quot;&gt;
+    &lt;div class=&quot;section-heading&quot;&gt;&lt;p class=&quot;eyebrow&quot;&gt;02 — QUIZ&lt;/p&gt;&lt;h2 id=&quot;quiz-title&quot;&gt;Quick check&lt;/h2&gt;&lt;p class=&quot;text-muted&quot;&gt;Three questions about the stack.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;quiz-card card&quot;&gt;
+      &lt;div class=&quot;quiz-progress&quot;&gt;&lt;span id=&quot;progress-label&quot;&gt;Question 1 of 3&lt;/span&gt;&lt;div class=&quot;progress-track&quot;&gt;&lt;i id=&quot;progress-bar&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;h3 id=&quot;question&quot;&gt;Which layer creates and receives the NFC radio signal?&lt;/h3&gt;
+      &lt;div class=&quot;answers&quot; id=&quot;answers&quot;&gt;&lt;/div&gt;
+      &lt;p class=&quot;feedback&quot; id=&quot;feedback&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+      &lt;button class=&quot;next btn btn-primary&quot; id=&quot;next&quot; hidden&gt;Next question&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;style&gt;
+  #nfc-explorer { --background:#f5efe4; --foreground:#1a1a1a; --card:#fbf7ee; --card-foreground:#1a1a1a; --primary:#2d4a3e; --primary-foreground:#f5efe4; --secondary:#eee4d5; --secondary-foreground:#1a1a1a; --muted:#e4d8c8; --muted-foreground:#5f6258; --accent:#ead4c8; --accent-foreground:#2d4a3e; --border:#cbbdab; --input:#ded0bf; --ring:#c9633f; --viz-series-1:#c9633f; --viz-series-2:#b47a4f; --viz-series-3:#2d4a3e; --viz-series-4:#9b5f4b; --viz-series-5:#6f7864; --viz-series-6:#aa7d60; color:var(--foreground); font-family:inherit; max-width:960px; margin:0 auto; background:var(--background); padding:0 22px; border-radius:20px; }
+  #nfc-explorer * { box-sizing:border-box; }
+  #nfc-explorer h1,#nfc-explorer h2,#nfc-explorer h3,#nfc-explorer p { margin:0; }
+  #nfc-explorer .hero { padding:20px 4px 36px; border-bottom:1px solid var(--border); }
+  #nfc-explorer .hero h1 { margin:0 0 10px; letter-spacing:-.035em; }
+  #nfc-explorer .eyebrow { margin-bottom:8px; color:var(--muted-foreground); font-size:.78em; font-weight:500; letter-spacing:.13em; }
+  #nfc-explorer .intro { max-width:650px; color:var(--muted-foreground); }
+  #nfc-explorer .explorer,#nfc-explorer .quiz { padding:33px 0 42px; }
+  #nfc-explorer .quiz { border-top:1px solid var(--border); }
+  #nfc-explorer .section-heading { margin-bottom:19px; }
+  #nfc-explorer .explorer-grid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(230px,.78fr); align-items:stretch; gap:26px; }
+  #nfc-explorer .device-stage { min-height:500px; position:relative; overflow:hidden; border-radius:18px; background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--viz-series-1) 10%,transparent),transparent 52%),color-mix(in srgb,var(--muted) 44%,transparent); perspective:900px; }
+  #nfc-explorer .field-lines { position:absolute; left:50%; top:50px; width:260px; height:390px; transform:translateX(-50%); pointer-events:none; }
+  #nfc-explorer .field-lines i { position:absolute; left:0; width:100%; height:100%; border:1px solid var(--viz-series-1); border-radius:50%; opacity:.13; }
+  #nfc-explorer .field-lines i:nth-child(2){transform:scale(.78)}.field-lines i:nth-child(3){transform:scale(.56)}
+  #nfc-explorer .layer { position:absolute; left:50%; width:245px; height:60px; transform:translateX(-50%) rotateX(58deg); transform-origin:center bottom; cursor:pointer; border:1px solid var(--border); background:linear-gradient(145deg,var(--background),color-mix(in srgb,var(--foreground) 6%,var(--background))); color:var(--foreground); border-radius:17px 17px 11px 11px; box-shadow:0 16px 0 -7px color-mix(in srgb,var(--foreground) 13%,transparent),0 23px 22px -15px color-mix(in srgb,var(--foreground) 42%,transparent); transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
+  #nfc-explorer .layer:hover,#nfc-explorer .layer:focus-visible,#nfc-explorer .layer.is-selected { border-color:var(--viz-series-1); outline:none; box-shadow:0 19px 0 -7px color-mix(in srgb,var(--viz-series-1) 32%,transparent),0 27px 24px -15px color-mix(in srgb,var(--foreground) 42%,transparent); }
+  #nfc-explorer .layer:hover,#nfc-explorer .layer:focus-visible { transform:translateX(-50%) rotateX(58deg) translateY(-6px) scale(1.045); }
+  #nfc-explorer .layer.is-selected { transform:translateX(-50%) rotateX(58deg) translateY(-4px) scale(1.03); }
+  #nfc-explorer .backplate{top:38px;height:76px}.antenna{top:116px;height:67px}.chip{top:196px;height:62px}.secure{top:275px;height:57px}.battery{top:350px;height:70px}.screen{top:436px;height:72px}
+  #nfc-explorer .terminal-foot{position:absolute;width:31px;height:17px;bottom:-18px;background:color-mix(in srgb,var(--foreground) 17%,var(--background));border-radius:0 0 8px 8px}.terminal-foot.left{left:28px}.terminal-foot.right{right:28px}.rear-plate{position:absolute;inset:12px 19px;border:1px solid var(--border);border-radius:12px}
+  #nfc-explorer .coil { position:absolute; left:50%; border:1px solid var(--viz-series-1); border-radius:50%; transform:translate(-50%,-50%); top:50%; }.c1{width:128px;height:40px}.c2{width:99px;height:30px}.c3{width:68px;height:20px}.contactless-mark{position:absolute;right:33px;top:21px;font-size:1.5em;color:var(--viz-series-1);transform:rotate(-30deg)}
+  #nfc-explorer .microchip { width:42px;height:32px;border:1px solid var(--foreground);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:5px;background:color-mix(in srgb,var(--foreground) 5%,transparent) }.trace{height:1px;width:63px;background:var(--foreground);position:absolute;top:50%}.t1{left:23px}.t2{right:23px}.t3{width:44px;right:38px;top:70%}.board-dot{position:absolute;width:7px;height:7px;background:var(--viz-series-1);border-radius:50%;top:17px}.d1{left:35px}.d2{right:35px}
+  #nfc-explorer .secure-slot{position:absolute;width:95px;height:25px;border:1px solid var(--border);border-radius:7px;left:50%;top:50%;transform:translate(-50%,-50%)}.shield-shape { display:block; text-align:center; font-size:1.55em; line-height:51px; color:var(--viz-series-1); }.battery-mark{font-size:2.3em;line-height:61px;position:absolute;left:50%;transform:translateX(-50%);color:var(--viz-series-1)}.battery-lines{position:absolute;left:29px;right:29px;top:14px;bottom:14px;border:1px solid var(--border);border-radius:10px}
+  #nfc-explorer .screen-top{position:absolute;width:57px;height:4px;border-radius:4px;background:var(--foreground);left:50%;top:10px;transform:translateX(-50%)}.terminal-display{position:absolute;left:32px;right:32px;top:19px;bottom:12px;border-radius:8px;background:color-mix(in srgb,var(--foreground) 84%,var(--background));display:flex;align-items:center;justify-content:center;gap:7px;color:var(--background)}.terminal-display b{color:var(--viz-series-3);font-size:1.2em;font-weight:500}.terminal-display i{width:19px;height:3px;border-radius:3px;background:color-mix(in srgb,var(--background) 72%,transparent)}.terminal-display i:last-child{width:11px}.screen-glow{position:absolute;width:120px;height:9px;border-radius:50%;background:var(--viz-series-1);opacity:.45;left:50%;bottom:-15px;transform:translateX(-50%)}
+  #nfc-explorer .detail { padding:24px; display:flex; flex-direction:column; gap:13px; min-height:500px; }.detail-number{color:var(--viz-series-1);letter-spacing:.12em;font-size:.78em;font-weight:500}.detail-icon{font-size:2.4em;color:var(--viz-series-1)}.detail-note{margin-top:auto!important;padding-top:12px;border-top:1px solid var(--border);font-size:.86em;color:var(--muted-foreground)}
+  #nfc-explorer .quiz-card{padding:24px;max-width:650px}.quiz-progress{display:flex;align-items:center;gap:14px;margin-bottom:25px;color:var(--muted-foreground);font-size:.85em}.progress-track{flex:1;height:5px;overflow:hidden;border-radius:4px;background:var(--muted)}.progress-track i{display:block;width:33.33%;height:100%;background:var(--viz-series-1);transition:width .25s}.answers{display:grid;gap:9px;margin:19px 0}.answer{font:inherit;color:var(--foreground);background:transparent;border:1px solid var(--border);border-radius:9px;padding:12px 14px;text-align:left;cursor:pointer}.answer:hover,.answer:focus-visible{border-color:var(--viz-series-1);outline:none}.answer.correct{border-color:var(--viz-series-3);background:color-mix(in srgb,var(--viz-series-3) 12%,transparent)}.answer.wrong{border-color:var(--destructive);background:color-mix(in srgb,var(--destructive) 10%,transparent)}.feedback{min-height:24px;margin-bottom:12px!important;font-weight:500}.feedback.good{color:var(--viz-series-3)}.feedback.bad{color:var(--destructive)}
+  @media (max-width:680px){#nfc-explorer .explorer-grid{grid-template-columns:1fr}.detail{min-height:0}.device-stage{min-height:500px}}
+&lt;/style&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  const root=document.getElementById(&#x27;nfc-explorer&#x27;);
+  const parts={
+    backplate:{n:&#x27;01&#x27;,icon:&#x27;◌&#x27;,title:&#x27;Back cover&#x27;,text:&#x27;The outer shell holds the stack together. On many phones, the NFC antenna is mounted very close to this layer.&#x27;,note:&#x27;A physical part of the phone body&#x27;},
+    antenna:{n:&#x27;02&#x27;,icon:&#x27;◉&#x27;,title:&#x27;NFC antenna&#x27;,text:&#x27;A thin copper coil that creates a magnetic field and receives the reply from a terminal. It is the radio doorway for NFC.&#x27;,note:&#x27;Operates at 13.56 MHz&#x27;},
+    chip:{n:&#x27;03&#x27;,icon:&#x27;▣&#x27;,title:&#x27;NFC controller&#x27;,text:&#x27;This chip manages the conversation: it detects a nearby field, selects a mode, and turns radio signals into data for the phone.&#x27;,note:&#x27;Connects the antenna to the phone system&#x27;},
+    secure:{n:&#x27;04&#x27;,icon:&#x27;◆&#x27;,title:&#x27;Secure Element&#x27;,text:&#x27;A protected chip area that stores payment credentials and performs cryptographic operations. The merchant does not receive your card number.&#x27;,note:&#x27;Isolated from ordinary apps&#x27;},
+    battery:{n:&#x27;05&#x27;,icon:&#x27;+&#x27;,title:&#x27;Battery&#x27;,text:&#x27;The battery powers the controller when the phone actively communicates. A passive NFC tag can instead draw power from a reader’s field.&#x27;,note:&#x27;The phone is usually the active device&#x27;},
+    screen:{n:&#x27;06&#x27;,icon:&#x27;—&#x27;,title:&#x27;Display layer&#x27;,text:&#x27;The screen is not part of NFC itself, but it shows the payment confirmation and lets you control NFC features.&#x27;,note:&#x27;The visible feedback layer&#x27;}
+  };
+  function choose(key){const p=parts[key];root.querySelector(&#x27;#detail-number&#x27;).textContent=p.n;root.querySelector(&#x27;#detail-icon&#x27;).textContent=p.icon;root.querySelector(&#x27;#detail-title&#x27;).textContent=p.title;root.querySelector(&#x27;#detail-text&#x27;).textContent=p.text;root.querySelector(&#x27;#detail-note&#x27;).textContent=p.note;root.querySelectorAll(&#x27;[data-part]&#x27;).forEach(el=&gt;{const active=el.dataset.part===key;el.classList.toggle(&#x27;is-selected&#x27;,active);el.setAttribute(&#x27;aria-pressed&#x27;,active);});}
+  root.querySelectorAll(&#x27;[data-part]&#x27;).forEach(el=&gt;el.addEventListener(&#x27;click&#x27;,()=&gt;choose(el.dataset.part)));
+  const quiz=[
+    {q:&#x27;Which layer creates and receives the NFC radio signal?&#x27;,a:[&#x27;NFC antenna&#x27;,&#x27;Secure Element&#x27;,&#x27;Display&#x27;],ok:0,why:&#x27;Correct. The copper antenna coil is the NFC radio interface.&#x27;},
+    {q:&#x27;Where are payment credentials protected?&#x27;,a:[&#x27;In the battery&#x27;,&#x27;In the Secure Element&#x27;,&#x27;In the back cover&#x27;],ok:1,why:&#x27;Correct. The Secure Element keeps credentials isolated.&#x27;},
+    {q:&#x27;How close do NFC devices usually need to be?&#x27;,a:[&#x27;A few centimetres&#x27;,&#x27;Several metres&#x27;,&#x27;Anywhere in a city&#x27;],ok:0,why:&#x27;Correct. NFC is designed for very short range.&#x27;}
+  ];
+  let step=0,score=0,answered=false;const question=root.querySelector(&#x27;#question&#x27;),answers=root.querySelector(&#x27;#answers&#x27;),feedback=root.querySelector(&#x27;#feedback&#x27;),next=root.querySelector(&#x27;#next&#x27;),label=root.querySelector(&#x27;#progress-label&#x27;),bar=root.querySelector(&#x27;#progress-bar&#x27;);
+  function renderQuiz(){answered=false;feedback.textContent=&#x27;&#x27;;feedback.className=&#x27;feedback&#x27;;next.hidden=true;const q=quiz[step];label.textContent=`Question ${step+1} of ${quiz.length}`;bar.style.width=`${((step+1)/quiz.length)*100}%`;question.textContent=q.q;answers.innerHTML=&#x27;&#x27;;q.a.forEach((text,i)=&gt;{const b=document.createElement(&#x27;button&#x27;);b.type=&#x27;button&#x27;;b.className=&#x27;answer&#x27;;b.textContent=text;b.addEventListener(&#x27;click&#x27;,()=&gt;answer(i));answers.appendChild(b);});}
+  function answer(choice){if(answered)return;answered=true;const q=quiz[step];[...answers.children].forEach((b,i)=&gt;{b.disabled=true;if(i===q.ok)b.classList.add(&#x27;correct&#x27;);if(i===choice&amp;&amp;i!==q.ok)b.classList.add(&#x27;wrong&#x27;);});if(choice===q.ok){score++;feedback.textContent=q.why;feedback.classList.add(&#x27;good&#x27;);}else{feedback.textContent=`Not quite. ${q.why}`;feedback.classList.add(&#x27;bad&#x27;);}next.hidden=false;next.textContent=step===quiz.length-1?&#x27;See result&#x27;:&#x27;Next question&#x27;;}
+  next.addEventListener(&#x27;click&#x27;,()=&gt;{if(step===quiz.length-1){label.textContent=`Score: ${score} / ${quiz.length}`;bar.style.width=&#x27;100%&#x27;;question.textContent=score===3?&#x27;Excellent — you know the NFC stack.&#x27;:&#x27;Done — tap the layers again to revisit the parts.&#x27;;answers.innerHTML=&#x27;&#x27;;feedback.textContent=&#x27;&#x27;;next.hidden=true;return;}step++;renderQuiz();});renderQuiz();
+})();
+&lt;/script&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+
+  const getTrigger = (target) =&gt;
+    target?.nodeType === Node.ELEMENT_NODE
+      ? target.closest(&quot;[data-tooltip]&quot;)
+      : null;
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handleLeave = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    document.removeEventListener(&quot;pointerover&quot;, handlePointerOpen);
+    document.removeEventListener(&quot;pointerout&quot;, handleLeave);
+    document.removeEventListener(&quot;focusin&quot;, handleFocusIn);
+    document.removeEventListener(&quot;focusout&quot;, handleLeave);
+    document.removeEventListener(&quot;keydown&quot;, handleKeyDown);
+    document.removeEventListener(&quot;contextmenu&quot;, handleContextMenu);
+    tooltip = null;
+  };
+
+  document.addEventListener(&quot;pointerover&quot;, handlePointerOpen);
+  document.addEventListener(&quot;pointerout&quot;, handleLeave);
+  document.addEventListener(&quot;focusin&quot;, handleFocusIn);
+  document.addEventListener(&quot;focusout&quot;, handleLeave);
+  document.addEventListener(&quot;keydown&quot;, handleKeyDown);
+  document.addEventListener(&quot;contextmenu&quot;, handleContextMenu);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</body>
+</html>
